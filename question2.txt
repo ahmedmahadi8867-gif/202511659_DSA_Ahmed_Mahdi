@@ -1,0 +1,126 @@
+Object-Oriented Programming (OOP) in C++
+
+1. What is OOP?
+Object-Oriented Programming is a programming paradigm that organizes code around objects and classes instead of only functions and logic. In C++, OOP helps group related data and behavior together so the code is easier to maintain, reuse, and extend.
+
+2. What is a class?
+A class is a blueprint for creating objects. It defines attributes (data members) and functions (methods) that describe the properties and behaviors of that type.
+
+Example:
+
+class Book {
+public:
+    std::string title;
+    std::string author;
+    int pages;
+
+    void display() {
+        std::cout << "Title: " << title << "\n";
+        std::cout << "Author: " << author << "\n";
+        std::cout << "Pages: " << pages << "\n";
+    }
+};
+
+3. How to create a class?
+To create a class in C++, use the class keyword and define members inside curly braces. You can make members public, private, or protected.
+
+Example:
+
+class Student {
+private:
+    int id;
+    std::string name;
+
+public:
+    void setData(int studentId, const std::string &studentName) {
+        id = studentId;
+        name = studentName;
+    }
+
+    void showData() {
+        std::cout << "ID: " << id << " Name: " << name << "\n";
+    }
+};
+
+4. What are objects?
+Objects are instances of a class. An object has its own values for the class attributes and can call the class functions.
+
+Example:
+
+Student s1;
+s1.setData(101, "Alice");
+s1.showData();
+
+5. What are attributes?
+Attributes are the data members inside a class. They describe the state of an object.
+
+Example:
+
+class Car {
+public:
+    std::string model;
+    int year;
+};
+
+Car car1;
+car1.model = "Toyota";
+car1.year = 2024;
+
+6. What are functions?
+Functions inside a class are called methods or member functions. They define behavior that objects can perform.
+
+Example:
+
+class Light {
+public:
+    bool isOn;
+
+    void switchOn() {
+        isOn = true;
+    }
+};
+
+7. What is encapsulation?
+Encapsulation is the bundling of data and methods that operate on the data inside one unit (a class). It also means hiding internal details using private members and public functions.
+
+Example:
+
+class BankAccount {
+private:
+    double balance;
+
+public:
+    BankAccount() : balance(0.0) {}
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    double getBalance() const {
+        return balance;
+    }
+};
+
+8. What is function overriding?
+Function overriding happens in inheritance when a derived class provides its own implementation of a base class virtual function. This allows polymorphism, letting the derived class behavior replace the base class behavior.
+
+Example:
+
+class Animal {
+public:
+    virtual void speak() {
+        std::cout << "Animal sound\n";
+    }
+};
+
+class Dog : public Animal {
+public:
+    void speak() override {
+        std::cout << "Woof!\n";
+    }
+};
+
+Animal *pet = new Dog();
+pet->speak(); // Calls Dog::speak() because of overriding
